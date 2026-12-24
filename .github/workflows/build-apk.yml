@@ -12,7 +12,15 @@ jobs:
       - name: Unzip source
         run: unzip -q BeautyLock_source_v1.zip
 
-      - name: Package source for review
+      - name: Apply Wikimedia Commons implementation
+        run: |
+          mkdir -p BeautyLock/app/src/main/java/com/beautylock/app
+          cp patches/MainActivity.kt BeautyLock/app/src/main/java/com/beautylock/app/MainActivity.kt
+          cp patches/CommonsImages.kt BeautyLock/app/src/main/java/com/beautylock/app/CommonsImages.kt
+          cp patches/ScreenChangeService.kt BeautyLock/app/src/main/java/com/beautylock/app/ScreenChangeService.kt
+          echo 'Applied Commons image provider and removed Pexels key dependency.'
+
+      - name: Package patched source for review
         run: |
           cd BeautyLock
           zip -qr ../BeautyLock-source-review.zip app/src app/build.gradle README.md
@@ -78,7 +86,7 @@ jobs:
           name: BeautyLock-APK
           path: BeautyLock/app/build/outputs/apk/debug/app-debug.apk
 
-      - name: Upload source review
+      - name: Upload patched source
         uses: actions/upload-artifact@v4
         with:
           name: BeautyLock-source-review
