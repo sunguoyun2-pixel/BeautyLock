@@ -59,7 +59,7 @@ jobs:
               raise SystemExit('Cannot find app/build.gradle or app/build.gradle.kts')
           content = p.read_text()
           if 'sourceCompatibility JavaVersion.VERSION_17' not in content and 'sourceCompatibility = JavaVersion.VERSION_17' not in content:
-              p.write_text(content + '\\n' + block)
+              p.write_text(content + chr(10) + block)
           print(f'Configured Android compileOptions Java 17 in {p}')
           PY
 
