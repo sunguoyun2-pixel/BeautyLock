@@ -28,6 +28,27 @@ jobs:
         with:
           gradle-version: '8.9'
 
+      - name: Align Java and Kotlin JVM targets
+        working-directory: BeautyLock
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          kts = Path('app/build.gradle.kts')
+          groovy = Path('app/build.gradle')
+          if kts.exists():
+              p = kts
+              block = '\\n\\ntasks.withType<org.gradle.api.tasks.compile.JavaCompile>().configureEach {\\n    sourceCompatibility = "17"\\n    targetCompatibility = "17"\\n}\\n'
+          elif groovy.exists():
+              p = groovy
+              block = "\\n\\ntasks.withType(org.gradle.api.tasks.compile.JavaCompile).configureEach {\\n    sourceCompatibility = '17'\\n    targetCompatibility = '17'\\n}\\n"
+          else:
+              raise SystemExit('Cannot find app/build.gradle or app/build.gradle.kts')
+          content = p.read_text()
+          if 'tasks.withType' not in content or 'JavaCompile' not in content:
+              p.write_text(content + block)
+          print(f'Configured JavaCompile target 17 in {p}')
+          PY
+
       - name: Build APK
         working-directory: BeautyLock
         run: gradle assembleDebug
