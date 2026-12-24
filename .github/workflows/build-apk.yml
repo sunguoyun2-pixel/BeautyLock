@@ -12,6 +12,17 @@ jobs:
       - name: Unzip source
         run: unzip -q BeautyLock_source_v1.zip
 
+      - name: Inspect source layout
+        run: |
+          echo '--- SOURCE FILES ---'
+          find BeautyLock/app/src -type f -maxdepth 10 -print
+          echo '--- MAIN ACTIVITY ---'
+          sed -n '1,280p' BeautyLock/app/src/main/java/com/beautylock/app/MainActivity.kt
+          echo '--- SCREEN CHANGE SERVICE ---'
+          sed -n '1,220p' BeautyLock/app/src/main/java/com/beautylock/app/ScreenChangeService.kt
+          echo '--- APP GRADLE ---'
+          cat BeautyLock/app/build.gradle
+
       - name: Setup Java
         uses: actions/setup-java@v4
         with:
