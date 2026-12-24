@@ -12,16 +12,10 @@ jobs:
       - name: Unzip source
         run: unzip -q BeautyLock_source_v1.zip
 
-      - name: Inspect source layout
+      - name: Package source for review
         run: |
-          echo '--- SOURCE FILES ---'
-          find BeautyLock/app/src -type f -maxdepth 10 -print
-          echo '--- MAIN ACTIVITY ---'
-          sed -n '1,280p' BeautyLock/app/src/main/java/com/beautylock/app/MainActivity.kt
-          echo '--- SCREEN CHANGE SERVICE ---'
-          sed -n '1,220p' BeautyLock/app/src/main/java/com/beautylock/app/ScreenChangeService.kt
-          echo '--- APP GRADLE ---'
-          cat BeautyLock/app/build.gradle
+          cd BeautyLock
+          zip -qr ../BeautyLock-source-review.zip app/src app/build.gradle README.md
 
       - name: Setup Java
         uses: actions/setup-java@v4
@@ -83,3 +77,9 @@ jobs:
         with:
           name: BeautyLock-APK
           path: BeautyLock/app/build/outputs/apk/debug/app-debug.apk
+
+      - name: Upload source review
+        uses: actions/upload-artifact@v4
+        with:
+          name: BeautyLock-source-review
+          path: BeautyLock-source-review.zip
