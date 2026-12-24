@@ -1,49 +1,41 @@
 
-姓名：构建BeautyLock安装包
+name: Build BeautyLock APK
 
-：BeautyLock/app/build/outputs/apk/debug/app-debug.apk:
-  workflow_dispatch:
-  推:
-    分支机构:
--主要
+on: [push, workflow_dispatch]
 
-权限:
-  内容：读取
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
 
-招聘:
-  建立:
-    run-on: 优酷最新版本
+      - name: Unzip source
+        run: unzip -q BeautyLock_source_v1.zip
 
-    步骤:
-      - 姓名：检出
-        uses：操作/签出@v4
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
 
-      - 姓名源: 没有zip
-        跑没有任何的数据.
+      - name: Setup Android
+        uses: android-actions/setup-android@v3
 
-      - 姓名：安装Java
-        uses：操作/设置-java@v4
-        和……一起:
-          分布：temurin
-          java版: '17'
+      - name: Install SDK
+        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
 
-      - 姓名: 安卓SDK的设置
-        uses：android-actions/setup-android@v3
-
-      - 姓名: 安装Android SDK包
-        跑：sdkmanager"平台；android-35""构建工具；35.0.0"
-
-      - 姓名：设置渐变
-        uses：gradle/操作/设置-gradle@v4
-        和……一起:
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
           gradle-version: '8.9'
 
-      - 姓名：构建安装包
-        工作目录没有任何的
-        跑: 组装的梯子
+      - name: Build APK
+        working-directory: BeautyLock
+        run: gradle assembleDebug
 
-      - 姓名：上传安装包
-        uses：操作/上载工件@v4
-        和……一起:
-          姓名没有任何的
-          路径：BeautyLock/app/build/outputs/apk/debug/app-debug.APK
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: BeautyLock-APK
+          path: BeautyLock/app/build/outputs/apk/debug/app-debug.apk
