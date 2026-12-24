@@ -53,6 +53,21 @@ class MainActivity : AppCompatActivity() {
             photos.randomOrNull()?.let { setWallpaper(it) } ?: toast("先加载图片哦")
         }, weight())
         root.addView(actions)
+        val auto = Button(this).apply {
+            isAllCaps = false
+            textSize = 12f
+            text = if (getSharedPreferences("beautylock", MODE_PRIVATE).getBoolean("auto", false)) "关闭亮屏自动换壁纸" else "开启亮屏自动换壁纸"
+            setOnClickListener {
+                val prefs = getSharedPreferences("beautylock", MODE_PRIVATE)
+                val enabled = !prefs.getBoolean("auto", false)
+                prefs.edit().putBoolean("auto", enabled).apply()
+                if (enabled) androidx.core.content.ContextCompat.startForegroundService(this@MainActivity, android.content.Intent(this@MainActivity, ScreenChangeService::class.java))
+                else stopService(android.content.Intent(this@MainActivity, ScreenChangeService::class.java))
+                text = if (enabled) "关闭亮屏自动换壁纸" else "开启亮屏自动换壁纸"
+                toast(if (enabled) "自动更换已开启" else "自动更换已关闭")
+            }
+        }
+        root.addView(auto)
         status = TextView(this).apply {
             text = "正在连接免费图片库…"
             textSize = 12f
@@ -119,7 +134,7 @@ class MainActivity : AppCompatActivity() {
 
     private fun setWallpaper(photo: CommonsPhoto) {
         status.text = "正在下载并设置锁屏壁纸…"
-        Glide.with(this).asBitmap().load(photo.original).into(object : CustomTarget<Bitmap>() {
+        Glide.with(this).asBitmap().load(photo.original).override(1440, 2560).into(object : CustomTarget<Bitmap>() {
             override fun onResourceReady(resource: Bitmap, transition: Transition<in Bitmap>?) {
                 try {
                     WallpaperManager.getInstance(this@MainActivity).setBitmap(resource, null, true, WallpaperManager.FLAG_LOCK)
