@@ -1,39 +1,49 @@
 
-name：
+姓名：构建BeautyLock安装包
 
-      - name源:
-      - uses：操作/设置-java@v4        和……一起没:uses：操作/设置-java@v4        和……一起没:
+：BeautyLock/app/build/outputs/apk/debug/app-debug.apk:
+  workflow_dispatch:
   推:
-    分支机构: [主要的]
+    分支机构:
+-主要
+
+权限:
+  内容：读取
 
 招聘:
   建立:
     run-on: 优酷最新版本
+
     步骤:
--使用：操作/签出@v4
+      - 姓名：检出
+        uses：操作/签出@v4
 
--name源:       - uses：操作/设置-java@v4        和……一起:有zip
-                - uses：操作/设置-java@v4        和……一起
+      - 姓名源: 没有zip
+        跑没有任何的数据.
 
-      - uses：操作/设置-java@v4        和……一起:
+      - 姓名：安装Java
+        uses：操作/设置-java@v4
         和……一起:
-分布：temurin java版: 
-姓名：构建安装包        跑java版: '17'
+          分布：temurin
+          java版: '17'
 
--用途：android-actions/setup-android@v3
+      - 姓名: 安卓SDK的设置
+        uses：android-actions/setup-android@v3
 
-      - 姓名: 安装Android SDK
+      - 姓名: 安装Android SDK包
         跑：sdkmanager"平台；android-35""构建工具；35.0.0"
 
--用途：gradle/操作/设置-Gradle@v4        和……一起:
+      - 姓名：设置渐变
+        uses：gradle/操作/设置-gradle@v4
         和……一起:
           gradle-version: '8.9'
 
-      姓名：构建安装包        跑: 组装的梯子姓名：构建安装包        跑姓名：构建安装包        跑组装的梯子
+      - 姓名：构建安装包
         工作目录没有任何的
         跑: 组装的梯子
 
--使用：操作/上载工件@v4        和……一起:
+      - 姓名：上传安装包
+        uses：操作/上载工件@v4
         和……一起:
           姓名没有任何的
-路径：BeautyLock/app/build/outputs/apk/debug/app-debug.APK
+          路径：BeautyLock/app/build/outputs/apk/debug/app-debug.APK
