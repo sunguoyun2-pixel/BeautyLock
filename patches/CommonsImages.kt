@@ -20,11 +20,11 @@ object CommonsImages {
 
     fun search(query: String): List<CommonsPhoto> {
         val encoded = URLEncoder.encode(query, "UTF-8")
-        val endpoint = "$API?action=query&generator=search&gsrsearch=$encoded%20filetype%3Abitmap&gsrnamespace=6&gsrlimit=50&prop=imageinfo&iiprop=url%7Cextmetadata&iiurlwidth=1000&format=json&origin=*"
+        val endpoint = "$API?action=query&generator=search&gsrsearch=$encoded%20filetype%3Abitmap&gsrnamespace=6&gsrlimit=20&prop=imageinfo&iiprop=url%7Cextmetadata&iiurlwidth=1000&format=json&origin=*"
         val c = URL(endpoint).openConnection() as HttpURLConnection
         c.connectTimeout = 15000
         c.readTimeout = 20000
-        c.setRequestProperty("User-Agent", "BeautyLockAndroid/1.1 (Wikimedia Commons API client)")
+        c.setRequestProperty("User-Agent", "BeautyLockAndroid/1.1 (https://github.com/sunguoyun2-pixel/BeautyLock)")
         try {
             val root = JSONObject(c.inputStream.bufferedReader().use { it.readText() })
             val pages = root.optJSONObject("query")?.optJSONObject("pages") ?: return emptyList()
