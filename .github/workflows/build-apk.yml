@@ -37,10 +37,10 @@ jobs:
           groovy = Path('app/build.gradle')
           if kts.exists():
               p = kts
-              block = '\\n\\ntasks.withType<org.gradle.api.tasks.compile.JavaCompile>().configureEach {\\n    sourceCompatibility = "17"\\n    targetCompatibility = "17"\\n}\\n'
+              block = '\n\ntasks.withType<org.gradle.api.tasks.compile.JavaCompile>().configureEach {\n    sourceCompatibility = "17"\n    targetCompatibility = "17"\n}\n'
           elif groovy.exists():
               p = groovy
-              block = "\\n\\ntasks.withType(org.gradle.api.tasks.compile.JavaCompile).configureEach {\\n    sourceCompatibility = '17'\\n    targetCompatibility = '17'\\n}\\n"
+              block = "\n\ntasks.withType(org.gradle.api.tasks.compile.JavaCompile).configureEach {\n    sourceCompatibility = '17'\n    targetCompatibility = '17'\n}\n"
           else:
               raise SystemExit('Cannot find app/build.gradle or app/build.gradle.kts')
           content = p.read_text()
