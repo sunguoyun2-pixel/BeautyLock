@@ -36,10 +36,14 @@ object CommonsImages {
                 val meta = info.optJSONObject("extmetadata") ?: JSONObject()
                 val license = clean(meta.optJSONObject("LicenseShortName")?.optString("value", "") ?: "")
                 val terms = clean(meta.optJSONObject("UsageTerms")?.optString("value", "") ?: "")
+                val upper = license.uppercase()
+                val plainBy = upper.contains("CC BY") &&
+                    !upper.contains("CC BY-SA") &&
+                    !upper.contains("CC BY-NC") &&
+                    !upper.contains("CC BY-ND")
                 val allowed = license.contains("CC0", true) ||
                     license.contains("Public domain", true) ||
-                    license.contains("CC BY", true) ||
-                    terms.contains("public domain", true)
+                    plainBy || terms.contains("public domain", true)
                 if (!allowed) continue
                 val original = info.optString("url", "")
                 val thumb = info.optString("thumburl", original)
