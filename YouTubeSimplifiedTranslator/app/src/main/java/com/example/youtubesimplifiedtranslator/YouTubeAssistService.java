@@ -194,8 +194,8 @@ public class YouTubeAssistService extends AccessibilityService {
     }
     private void render() {
         StringBuilder b = new StringBuilder("YouTube 简体中文助手");
-        for (String s : results) b.append("\\n\\n").append(s);
-        if (!queue.isEmpty()) b.append("\\n待翻译：").append(queue.size()).append(" 条");
+        for (String s : results) b.append("\n\n").append(s);
+        if (!queue.isEmpty()) b.append("\n待翻译：").append(queue.size()).append(" 条");
         show(b.toString());
     }
     private void show(String s) {
