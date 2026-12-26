@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">YouTube简体中文助手</string>
+    <string name="accessibility_description">尝试读取 YouTube 屏幕可访问文本，并在悬浮面板中显示简体中文翻译。</string>
+</resources>
